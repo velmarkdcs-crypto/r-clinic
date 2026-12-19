@@ -967,6 +967,187 @@
             >
         </div>
     </div>
+        
+<!-- ROYALL CLINIC - ARTICLE DRAWER -->
+<section id="royall-articles" aria-label="Royall Clinic articles">
+
+  <style>
+    #royall-articles {
+      width: 100%;
+      margin: 30px auto;
+      font-family: inherit;
+    }
+
+    #royall-articles .articles-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 17px 24px;
+      border: 1px solid #dce4e8;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #263b45;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #royall-articles .articles-toggle:hover {
+      background: #f5f9fa;
+      border-color: #9eb5bd;
+    }
+
+    #royall-articles .articles-toggle .arrow {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    #royall-articles .articles-toggle[aria-expanded="true"] .arrow {
+      transform: rotate(180deg);
+    }
+
+    #royall-articles .articles-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.4s ease,
+                  opacity 0.3s ease,
+                  margin 0.3s ease;
+      margin-top: 0;
+    }
+
+    #royall-articles .articles-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 20px;
+    }
+
+    #royall-articles .articles-inner {
+      overflow: hidden;
+      min-height: 0;
+      border: 1px solid #e5e9eb;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    #royall-articles .articles-heading {
+      padding: 24px 24px 12px;
+      text-align: center;
+    }
+
+    #royall-articles .articles-heading h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #263b45;
+    }
+
+    #royall-articles .articles-heading p {
+      margin: 0;
+      font-size: 14px;
+      color: #718087;
+      line-height: 1.6;
+    }
+
+    #royall-articles .soro-embed-container {
+      padding: 15px 20px 25px;
+      min-height: 150px;
+    }
+
+    @media (max-width: 600px) {
+      #royall-articles .articles-toggle {
+        padding: 15px;
+        font-size: 15px;
+      }
+
+      #royall-articles .articles-heading {
+        padding: 20px 15px 10px;
+      }
+
+      #royall-articles .articles-heading h2 {
+        font-size: 19px;
+      }
+
+      #royall-articles .soro-embed-container {
+        padding: 10px;
+      }
+    }
+  </style>
+
+  <!-- VIEW ARTICLES BUTTON -->
+  <button
+    type="button"
+    class="articles-toggle"
+    id="articlesToggle"
+    aria-expanded="false"
+    aria-controls="articlesDrawer">
+
+    <span id="articlesButtonText">View Articles</span>
+    <span class="arrow" aria-hidden="true">⌄</span>
+
+  </button>
+
+  <!-- EXPANDABLE ARTICLE DRAWER -->
+  <div
+    class="articles-drawer"
+    id="articlesDrawer"
+    aria-hidden="true">
+
+    <div class="articles-inner">
+
+      <div class="articles-heading">
+        <h2>Royall Clinic Articles</h2>
+        <p>
+          Explore health information, treatment insights
+          and the latest articles from Royall Clinic.
+        </p>
+      </div>
+
+      <!-- SORO BLOG EMBED -->
+      <div class="soro-embed-container">
+        <div id="soro-blog"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById("articlesToggle");
+      const drawer = document.getElementById("articlesDrawer");
+      const buttonText = document.getElementById("articlesButtonText");
+
+      let soroLoaded = false;
+
+      toggle.addEventListener("click", function () {
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+
+        toggle.setAttribute("aria-expanded", String(!isOpen));
+        drawer.classList.toggle("open", !isOpen);
+        drawer.setAttribute("aria-hidden", String(isOpen));
+
+        buttonText.textContent = isOpen
+          ? "View Articles"
+          : "Hide Articles";
+
+        // Load Soro only once, when the drawer is first opened.
+        if (!isOpen && !soroLoaded) {
+          soroLoaded = true;
+
+          const script = document.createElement("script");
+          script.src = "https://app.trysoro.com/api/embed/156cc2b2-02ae-4692-b6b7-6b11ce54f801";
+          script.async = true;
+
+          document.getElementById("soro-blog").appendChild(script);
+        }
+      });
+    })();
+  </script>
+
+</section>
+
 </section>
         <section id="contact">
             <div class="contact-wrap">
